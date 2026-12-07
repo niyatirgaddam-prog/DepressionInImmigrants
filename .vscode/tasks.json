@@ -1,0 +1,23 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Compile Java Game",
+            "type": "shell",
+            "command": "export JAVA_HOME=/opt/homebrew/opt/openjdk@21 && export PATH=\"$JAVA_HOME/bin:$PATH\" && mkdir -p out && javac -d out src/*.java",
+            "problemMatcher": "$javac",
+            "group": "build"
+        },
+        {
+            "label": "Run Java Game",
+            "type": "shell",
+            "command": "export JAVA_HOME=/opt/homebrew/opt/openjdk@21 && export PATH=\"$JAVA_HOME/bin:$PATH\" && mkdir -p out && javac -d out src/*.java && java -cp out GameApp",
+            "problemMatcher": "$javac",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "dependsOn": "Compile Java Game"
+        }
+    ]
+}
